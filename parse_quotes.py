@@ -65,8 +65,8 @@ class QuoteParser(HTMLParser):
 
 def parse_number(raw, ticker):
     normalized = unescape(raw).replace("\u00a0", "").replace("\u202f", "")
-    normalized = re.sub(r"\\s+", "", normalized).replace(",", ".")
-    if not re.fullmatch(r"[+-]?\\d+(?:\\.\\d+)?", normalized):
+    normalized = re.sub(r"\s+", "", normalized).replace(",", ".")
+    if not re.fullmatch(r"[+-]?\d+(?:\.\d+)?", normalized):
         raise ValueError(f"Invalid price for {ticker}: {raw!r} -> {normalized!r}")
     try:
         return float(Decimal(normalized))
