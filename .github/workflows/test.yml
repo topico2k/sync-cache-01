@@ -27,7 +27,7 @@ jobs:
 
           echo "Getting session..."
 
-          curl --http1.1 -fsS -L \
+          curl -sS -L \
             -c "$TMP/cookies" \
             "$BASE/site.jsp" \
             -o "$TMP/site.jsp"
@@ -49,7 +49,7 @@ jobs:
 
           echo "Requesting quotes..."
 
-          curl --http1.1 -fsS -L \
+          curl -sS -L \
             -b "$TMP/cookies" \
             -c "$TMP/cookies" \
             -H 'Content-Type: text/plain;charset=UTF-8' \
