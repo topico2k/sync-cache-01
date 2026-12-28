@@ -27,7 +27,12 @@ jobs:
 
           echo "Getting session..."
 
-          curl -sS -L \
+          curl -fsS -L \
+            --retry 5 \
+            --retry-all-errors \
+            --retry-delay 3 \
+            --connect-timeout 20 \
+            --max-time 60 \
             -c "$TMP/cookies" \
             "$BASE/site.jsp" \
             -o "$TMP/site.jsp"
@@ -49,7 +54,12 @@ jobs:
 
           echo "Requesting quotes..."
 
-          curl -sS -L \
+          curl -fsS -L \
+            --retry 5 \
+            --retry-all-errors \
+            --retry-delay 3 \
+            --connect-timeout 20 \
+            --max-time 60 \
             -b "$TMP/cookies" \
             -c "$TMP/cookies" \
             -H 'Content-Type: text/plain;charset=UTF-8' \
