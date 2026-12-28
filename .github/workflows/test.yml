@@ -25,8 +25,35 @@ jobs:
           TMP=$(mktemp -d)
           trap 'rm -rf "$TMP"' EXIT
 
-          echo "Getting session..."
+          echo "=== ProFinance connectivity test ==="
 
+          for proto in auto http1; do
+            for ip in 4 6; do
+              echo "--- Protocol: $proto / IPv$ip ---"
+          
+              args=()
+              if [ "$proto" = "http1" ]; then
+                args+=(--http1.1)
+              fi
+          
+              if curl "-$ip" "${args[@]}" -sS -L \
+                --connect-timeout 10 \
+                --max-time 20 \
+                -o "$TMP/test-${proto}-ipv${ip}.html" \
+                -w 'HTTP=%{http_version} CODE=%{http_code} IP=%{remote_ip} TIME=%{time_total}\n' \
+                "$BASE/site.jsp"; then
+                echo "Request succeeded"
+              else
+                rc=$?
+                echo "Request failed: curl exit code $rc"
+              fi
+            done
+          done
+
+          echo "=== End connectivity test ==="
+          
+          echo "Getting session..."
+          
           curl -fsS -L \
             --retry 5 \
             --retry-all-errors \
